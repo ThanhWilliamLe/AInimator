@@ -1,0 +1,54 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dg" x1="0.3" y1="0.2" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#5cbfde"/>
+      <stop offset="100%" stop-color="#3d8fad"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="diamondClip">
+      <rect x="190" y="190" width="136" height="136" rx="10" transform="rotate(45 258 258)"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#1e1e1e"/>
+
+  <!-- Subtle ambient glow behind diamond -->
+  <rect x="178" y="178" width="160" height="160" rx="14" transform="rotate(45 258 258)" fill="#4da6c9" opacity="0.04"/>
+
+  <!-- Main diamond body -->
+  <rect x="190" y="190" width="136" height="136" rx="10" transform="rotate(45 258 258)" fill="url(#dg)"/>
+
+  <!-- Hair-thin highlight edge on top-left faces -->
+  <g clip-path="url(#diamondClip)">
+    <rect x="188" y="188" width="140" height="140" rx="10" transform="rotate(45 258 258)"
+          stroke="#7fd4f0" stroke-width="2" fill="none" opacity="0.35"
+          stroke-dasharray="200 400" stroke-dashoffset="0"/>
+  </g>
+
+  <!-- Hollow center -->
+  <rect x="224" y="224" width="68" height="68" rx="6" transform="rotate(45 258 258)" fill="#1e1e1e"/>
+
+  <!-- Tiny focal dot in center -->
+  <circle cx="258" cy="258" r="3.5" fill="#4da6c9" opacity="0.30"/>
+
+  <!-- Primary sparkle with glow -->
+  <path d="M374 112 L382 152 L422 160 L382 168 L374 208 L366 168 L326 160 L366 152 Z"
+        fill="#4da6c9" opacity="0.10" filter="url(#glow)"/>
+  <path d="M374 118 L381 150 L413 157 L381 164 L374 196 L367 164 L335 157 L367 150 Z"
+        fill="#4da6c9" opacity="0.60"/>
+
+  <!-- Secondary sparkle -->
+  <path d="M416 252 L420 270 L438 274 L420 278 L416 296 L412 278 L394 274 L412 270 Z"
+        fill="#4da6c9" opacity="0.32"/>
+
+  <!-- Tertiary sparkle -->
+  <path d="M120 352 L123 364 L135 367 L123 370 L120 382 L117 370 L105 367 L117 364 Z"
+        fill="#4da6c9" opacity="0.16"/>
+</svg>

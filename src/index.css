@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* Background stack: darkest → lightest (Slate — cool neutral grays) */
+  --color-bg-inset: #1a1a1a;
+  --color-bg-deep: #1e1e1e;
+  --color-bg-surface: #252526;
+  --color-bg-raised: #2d2d30;
+  --color-bg-hover: #383838;
+
+  /* Borders — thin, consistent, visible but quiet */
+  --color-border: rgba(255,255,255,0.07);
+  --color-border-active: rgba(255,255,255,0.14);
+
+  /* Text */
+  --color-text-primary: #cccccc;
+  --color-text-secondary: #858585;
+  --color-text-muted: #505050;
+
+  /* Accent — muted steel blue */
+  --color-accent: #4da6c9;
+  --color-accent-strong: #4598b8;
+  --color-accent-dim: rgba(77,166,201,0.12);
+  --color-accent-mid: rgba(77,166,201,0.22);
+  --color-accent-glow: rgba(77,166,201,0.08);
+
+  /* Semantic */
+  --color-warning: #cca44d;
+  --color-error: #d4564e;
+  --color-success: #4da672;
+
+  /* Typography — system fonts, no external loading */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+  /* Border radius — tight, normal */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+/* Also expose as raw CSS custom properties for var() usage */
+:root {
+  --bg-inset: #1a1a1a;
+  --bg-deep: #1e1e1e;
+  --bg-surface: #252526;
+  --bg-raised: #2d2d30;
+  --bg-hover: #383838;
+  --border: rgba(255,255,255,0.07);
+  --border-active: rgba(255,255,255,0.14);
+  --text-primary: #cccccc;
+  --text-secondary: #858585;
+  --text-muted: #505050;
+  --accent: #4da6c9;
+  --accent-strong: #4598b8;
+  --accent-dim: rgba(77,166,201,0.12);
+  --accent-mid: rgba(77,166,201,0.22);
+  --accent-glow: rgba(77,166,201,0.08);
+  --warning: #cca44d;
+  --error: #d4564e;
+  --success: #4da672;
+
+  /* Shadows — minimal, flat style */
+  --shadow-sm: 0 1px 0 rgba(0,0,0,0.25);
+  --shadow-md: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-inset: inset 0 1px 2px rgba(0,0,0,0.2);
+
+  /* Animation durations */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+}
+
+/* Global focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-mid);
+}
+
+/* ── Animations ────────────────────────────────────── */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.25s ease-out both;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left var(--duration-slow) ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(77,166,201,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(77,166,201,0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes scale-in-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-scale-in-y {
+  animation: scale-in-y 150ms ease-out both;
+  transform-origin: top;
+}
